@@ -31,8 +31,25 @@ wails build -platform darwin/universal
 ### Windows
 You can cross-compile for Windows from macOS by ensuring the `mingw-w64` toolchain is installed (e.g., `brew install mingw-w64`). Then run:
 ```bash
+# 64-bit (recommended)
 wails build -platform windows/amd64
+
+# 32-bit (for older or legacy Windows systems)
+wails build -platform windows/386
 ```
+
+> **Note for 32-bit builds:** The `mingw-w64` toolchain supports both targets. If the build fails with a linker error, ensure the 32-bit cross-compiler is available:
+> ```bash
+> # macOS (Homebrew)
+> brew install mingw-w64
+>
+> # Then build with the i686 compiler explicitly
+> CC=i686-w64-mingw32-gcc wails build -platform windows/386
+> ```
+> On a native Windows machine, install the [Go 386 toolchain](https://go.dev/dl/) and run:
+> ```bash
+> wails build -platform windows/386
+> ```
 
 ### Linux
 To build for Linux (note that cross-compiling to Linux from macOS requires Docker or specialized CGO cross-compilation toolchains, so it is often easiest done natively on a Linux machine/VM):
